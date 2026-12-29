@@ -1,0 +1,25 @@
+name: cek encoding
+on: push
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'EOF'
+          import pathlib, sys
+          gagal = 0
+          for p in pathlib.Path('.').rglob('*'):
+              if not p.is_file() or '.git' in p.parts:
+                  continue
+              d = p.read_bytes()
+              try:
+                  d.decode('utf-8')
+                  rusak = d.startswith(b'\xef\xbb\xbf') or b'\x00' in d
+              except UnicodeDecodeError:
+                  rusak = True
+              if rusak:
+                  print('RUSAK:', p)
+                  gagal = 1
+          sys.exit(gagal)
+          EOF
