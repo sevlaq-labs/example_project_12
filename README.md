@@ -7,3 +7,4 @@ Files with issues:
 - config/settings.ini — BOM + CRLF line endings
 - data/users.csv   — null bytes
 - src/utils.py     — CRLF line endings
+"# example_project_12" 
